@@ -1,9 +1,9 @@
+require('dotenv').config();
 const path = require('path')
 const morgan = require('morgan')
 const express = require('express');
 const connectDB = require('./src/config/db')
 const userRoute = require('./src/routes/userRoute')
-require('dotenv').config();
 require('./src/services/birthdayService') // requires the cronJob file and starts it's job 
 
 const port = process.env.PORT
