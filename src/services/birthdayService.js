@@ -10,7 +10,7 @@ const transport = nodemailer.createTransport({ // used to send out emails
     }
 })
 
-cron.schedule('0 7 * * *', async () => { // minute | hour | day of month | month | day of week
+cron.schedule('* * * * *', async () => { // minute | hour | day of month | month | day of week
     const today = new Date()
     const currentMonth = today.getMonth() + 1 // to get the current month
     const currentDate = today.getDate() // to get the current day
