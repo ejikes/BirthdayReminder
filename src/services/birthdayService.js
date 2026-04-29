@@ -1,16 +1,10 @@
 require('dotenv').config()
 const cron = require('node-cron')
-const nodemailer = require('nodemailer')
+const { Resend } = require('resend')
 const User = require('../models/user')
 const logger = require('../config/logger')
 
-const transport = nodemailer.createTransport({ // used to send out emails 
-    service: 'gmail',
-    auth: {
-        user: process.env.EMAIL,
-        pass: process.env.EMAIL_PASSWORD
-    }
-})
+const resend = new Resend(process.env.RESEND_API_KEY)
 
 cron.schedule('* * * * *', async () => { // minute | hour | day of month | month | day of week
     try {
@@ -27,8 +21,8 @@ cron.schedule('* * * * *', async () => { // minute | hour | day of month | month
     logger.info(`Found ${birthdayUsers.length} birthday users today`)
 
     for(const user of birthdayUsers) { // used to send out the emails to the users who's date has been found
-        await transport.sendMail({
-            from: process.env.EMAIL,
+        await resend.emails.send({
+            from: 'onboarding@resend.dev',
             to: user.email,
             subject: `It's your day ${user.username}`,
             html: `<h1>Happy Birthday ${user.username}!</h1> <p> Wishing you an amazing day!</p>`
