@@ -4,9 +4,9 @@ const { Resend } = require('resend')
 const User = require('../models/user')
 const logger = require('../config/logger')
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const resend = new Resend(process.env.RESEND_API_KEY) 
 
-cron.schedule('* * * * *', async () => { // minute | hour | day of month | month | day of week
+cron.schedule('0 7 * * *', async () => { // minute | hour | day of month | month | day of week
     try {
         logger.info('Cron job has started')
     const today = new Date()
